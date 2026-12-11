@@ -88,7 +88,7 @@ Todos os slides de um carrossel usam o mesmo formato (o Instagram exige). A grad
 | `closing` | `title?`, `subtitle?`, `contacts[]?` | degradê | Último slide: chamada para ação |
 | `logo` | `tagline?` | degradê | Slide só com a marca (raro) |
 
-Todo slide aceita `alt` (texto alternativo). Em carrossel, o 1º slide ganha "arraste →" no rodapé (`"swipe_hint": false` desliga). Use `\n` no `title` para escolher a quebra de linha.
+Todo slide aceita `alt` (texto alternativo). Em carrossel, o 1º slide ganha "arraste →" no rodapé (`"swipe_hint": false` desliga). Use `\n` no `title` para escolher a quebra de linha, sempre entre palavras, nunca no meio de uma (se a palavra não couber, o script reduz a fonte sozinho). No `closing`, não repita `@she.devs` em `contacts`: ele já está no rodapé.
 
 ## Regras de conteúdo
 
@@ -118,7 +118,7 @@ Escreva no `caption` do JSON (o script monta `legenda.txt` e confere os limites)
 - Cores só da paleta (`references/identidade.md`); rosa `FF2572` em títulos sobre fundo claro; laranja só como acento.
 - Não crie fundos, fontes ou layouts fora dos scripts. Se faltar um layout, adicione uma função `sc_*` em `scripts/shedevs_post.py` usando as peças do motor (`M.content_title`, `M.card`, `M.shadowed`, `M.footer`) e registre em `SLIDES`.
 - O wordmark é desenhado com a fonte Outfit Bold pelo script; nunca o redesenhe ou estique.
-- `scripts/shedevs_motion.py` é cópia do motor da skill shedevs-motion: se o motor mudar lá, copie a versão nova para cá para os posts continuarem iguais aos vídeos.
+- `scripts/shedevs_motion.py` é cópia do motor da skill shedevs-motion: não altere aqui. Mude na skill shedevs-motion e copie a versão nova para cá, para os posts continuarem iguais aos vídeos.
 
 ## Avisos para a usuária
 

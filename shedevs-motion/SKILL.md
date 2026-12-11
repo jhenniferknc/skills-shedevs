@@ -18,7 +18,7 @@ Gera `.mp4` animados com a identidade do SheDev/s. Todo o visual e as animaçõe
    - **Informações obrigatórias**: data, horário, local, link, nomes. Nunca invente; se faltar, pergunte ou use um marcador visível como `[DATA]`.
    - **Mídia**: fotos, gravações de tela (para `clip`) ou trilha/narração que ela queira usar.
    Se a usuária disser "decide você", siga com o mais razoável e diga em uma linha o que assumiu.
-2. **Prévia antes do vídeo.** Escreva o roteiro, rode com `--stills`, faça o QA e mostre a `folha_de_contato.jpg` com a lista de cenas (texto de cada uma). Pergunte se quer mudar algo antes de renderizar o MP4: texto de uma cena, ordem, incluir/remover cena, duração, formato, ou "pode gerar o vídeo".
+2. **Prévia antes do vídeo.** Escreva o roteiro, rode com `--stills`, faça o QA e mostre a `folha_de_contato.jpg` com a lista de cenas (texto de cada uma). Pergunte se quer mudar algo antes de renderizar o MP4: texto de uma cena, ordem, incluir/remover cena, duração, formato, ou "pode gerar o vídeo". Se a usuária pedir para ver direto o vídeo, gere o MP4 e mostre a folha de contato junto.
 3. **Renderize, entregue e pergunte de novo.** Depois de enviar o MP4, pergunte se quer ajustar algo (texto, tempo de alguma cena, transição, trilha). Aplique, renderize de novo e repita até a usuária aprovar. Cores, fontes, logo e o estilo das animações não mudam (são a identidade); se ela pedir, explique em uma frase e ofereça alternativa dentro da paleta.
 
 ## Antes de começar
@@ -34,6 +34,8 @@ Gera `.mp4` animados com a identidade do SheDev/s. Todo o visual e as animaçõe
 | `square` | 1080×1080 | Post quadrado |
 | `wide` | 1920×1080 | Abertura de apresentação, telão, YouTube |
 
+No `story`, a faixa vazia acima do topo (230 px) e abaixo do rodapé (300 px) é a área que a interface do Instagram cobre: é intencional, não preencha. Nesse formato as cenas de conteúdo (`bullets`, `steps`) já saem 20% maiores.
+
 ## Como montar um vídeo
 
 Escreva o roteiro e rode o script (caminhos de imagem e áudio podem ser relativos ao JSON):
@@ -47,7 +49,7 @@ Escreva o roteiro e rode o script (caminhos de imagem e áudio podem ser relativ
     { "type": "logo", "tagline": "Mulheres na tecnologia • IFPB" },
     { "type": "event", "kicker": "Inscrições abertas", "title": "Hackathon SheDev/s 2027",
       "date": "12 de março", "time": "8h às 18h", "place": "IFPB Campus Esperança", "cta": "Link na bio" },
-    { "type": "closing", "title": "Te esperamos!", "contacts": ["@she.devs"] }
+    { "type": "closing", "title": "Te esperamos!", "subtitle": "Link na bio" }
   ]
 }
 ```
@@ -76,7 +78,7 @@ Exemplo completo com todas as cenas: `assets/exemplos/roteiro-story.json`.
 
 Toda cena aceita `duration` (segundos) para sobrescrever o tempo automático. `transition`: `wipe` (cortina em degradê, padrão) ou `cut`. `audio` é opcional: o script corta no fim do vídeo e faz fade-out de 1,5 s.
 
-Use `\n` no `title` para escolher onde a linha quebra (é o que dá o efeito "palavra de impacto quebrada em linhas"). Títulos longos encolhem sozinhos até caber; se aparecer `aviso: texto não coube`, encurte o texto.
+Use `\n` no `title` para escolher onde a linha quebra (é o que dá o efeito "palavra de impacto quebrada em linhas"), sempre entre palavras, nunca no meio de uma. Títulos longos encolhem sozinhos até caber; se aparecer `aviso: texto não coube`, encurte o texto.
 
 ## Vídeo tutorial (estilo reels educativo)
 
@@ -101,6 +103,8 @@ Exemplo completo: `assets/exemplos/roteiro-figma.json` (tutorial de uma ferramen
 - Cores só da paleta (`references/identidade.md`); rosa `FF2572` em títulos sobre fundo claro; laranja só como acento (barra do logo).
 - Não crie fundos, fontes ou animações novas fora do script; se faltar um layout, adicione uma função `sc_*` em `scripts/shedevs_motion.py` seguindo as existentes (mesmos tamanhos, `El`/`Stack`, entradas de até ~0,7 s) e registre em `SCENES`.
 - O wordmark é desenhado com a fonte Outfit Bold pelo próprio script; nunca o redesenhe ou estique.
+- No `closing`, não repita `@she.devs` em `contacts` (já está no rodapé).
+- A skill shedevs-posts usa uma cópia deste motor: ao alterar `scripts/shedevs_motion.py`, copie o arquivo para `shedevs-posts/scripts/` para posts e vídeos continuarem iguais.
 
 ## QA obrigatório
 

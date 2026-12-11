@@ -334,6 +334,11 @@ class Ctx:
         self.k = 1.0 if not self.wide else 1.0
         self.footer_y = self.H - self.bottom - 50  # linha do rodapé
         self.area = (self.top, self.footer_y - 50)  # faixa vertical útil para o conteúdo
+        # no 9:16 a tela é bem mais alta: textos e cartões de conteúdo crescem para não sobrar vazio
+        self.s = 1.2 if fmt == "story" else 1.0
+
+    def px(self, v):
+        return int(round(v * self.s))
 
     def center_y(self, block_h, bias=0.45):
         a, b = self.area
@@ -430,9 +435,9 @@ def sc_headline(s, c, t0):
     st = Stack()
     t = t0
     if s.get("kicker"):
-        f, lines = fit(s["kicker"].upper(), "body", text_w, 2, 30, 24, 500, tracking=6)
+        f, lines = fit(s["kicker"].upper(), "body", text_w, 2, 32, 26, 600, tracking=6)
         for ln in lines:
-            st.add([(text_img(ln, f, BRAND["gray"], tracking=6), c.mx, "fade", t, {})], int(f.size * 1.5))
+            st.add([(text_img(ln, f, BRAND["soft_pink"], tracking=6), c.mx, "fade", t, {})], int(f.size * 1.5))
         st.rows[-1] = (st.rows[-1][0], st.rows[-1][1], 40)
         t += 0.2
     if s.get("lead"):
@@ -500,8 +505,8 @@ def split_icon(it):
 def sc_bullets(s, c, t0):
     items = s.get("items", [])[:5]
     st = content_title(c, s["title"], t0, s.get("kicker"))
-    f = font("body", 40 if not c.wide else 38, 500)
-    pad, dot = 38, 18
+    f = font("body", c.px(40) if not c.wide else 38, 500)
+    pad, dot = c.px(38), c.px(18)
     rows = []
     for it in items:
         icon, it = split_icon(it)
@@ -590,9 +595,9 @@ def sc_steps(s, c, t0):
     els = []
     step_t = 0.9
     no_text = not any(st_.get("text") for st_ in steps)
-    tf = font("head", (54 if no_text else 46) if not c.wide else (52 if no_text else 40))
-    bf = font("body", 34 if not c.wide else 30, 500)
-    D = 86
+    tf = font("head", c.px(54 if no_text else 50) if not c.wide else (52 if no_text else 40))
+    bf = font("body", c.px(38) if not c.wide else 30, 500)
+    D = c.px(86)
     cards = []
     if c.wide:
         gap = 30
@@ -774,7 +779,7 @@ UI_LABELS = {
            "login": "Log in to Figma", "google": "Continue with Google", "email": "Continue with email",
            "interactions": "Interactions", "on_click": "On click", "navigate": "Navigate to", "none": "None"},
 }
-COLLAB = [("Jhennifer Kelly Nicolau da Cunha", "#FF2572"), ("Ana", "#FF8C4A"), ("Bia", "#7A5AF5")]
+COLLAB = [("Clara", "#FF2572"), ("Ana", "#FF8C4A"), ("Bia", "#7A5AF5")]
 
 
 def seg(t, a, b):

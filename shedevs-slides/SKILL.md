@@ -23,7 +23,7 @@ Gera `.pptx` padronizados com a identidade do SheDev/s. O visual já está resol
 
 ## Antes de começar
 
-1. Leia `/mnt/skills/public/pptx/SKILL.md` (regras de pptxgenjs, QA e validação). Esta skill estende aquela, não a substitui.
+1. Leia o `SKILL.md` da skill pptx (regras de pptxgenjs, QA e validação). Esta skill estende aquela, não a substitui. O módulo usa o `apply_theme.js` dessa skill: se ela não estiver em `/mnt/skills/public/pptx`, defina `PPTX_SKILL_DIR` com a pasta dela antes de rodar o script.
 2. Leia `references/identidade.md` se precisar de cores, fontes ou regras de tom.
 3. Confirme que os fundos e o logo existem em `assets/backgrounds/` e `assets/logo/`. Se faltarem, gere:
    `python scripts/make_backgrounds.py` e `python scripts/make_logo.py`
@@ -43,7 +43,8 @@ const she = require("<pasta desta skill>/scripts/shedevs.js");
   d.steps({ title: "Do zero ao protótipo", steps: [{ title: "Wireframe", text: "..." }] });   // 2 a 4 passos
   d.shortcuts({ title: "Atalhos essenciais", items: [{ keys: "Shift + A", action: "Auto Layout" }] }); // até 8
   d.exercise({ minutes: 10, task: "Crie a tela de login", checklist: ["...", "..."] });
-  d.closing({ title: "Obrigada!", subtitle: "Bom hackathon!", contacts: ["@she.devs"] });
+  d.highlight({ title: "O primeiro algoritmo", value: "1843", label: "Ano das notas de Ada Lovelace" });
+  d.closing({ title: "Obrigada!", subtitle: "Bom hackathon!" });   // @she.devs já vem no rodapé
   await d.save("/mnt/user-data/outputs/deck.pptx");   // grava o arquivo e aplica o tema
 })();
 ```
@@ -56,6 +57,7 @@ const she = require("<pasta desta skill>/scripts/shedevs.js");
 | `steps` | Processo em 2 a 4 etapas (use frases curtas; com 4 passos o texto fica em 16pt) |
 | `shortcuts` | Atalhos de teclado ou comandos (até 8) |
 | `exercise` | Atividade prática com tempo e checklist |
+| `highlight` | Número, data ou frase de impacto (`value` grande + `label` curta) |
 | `closing` | Último slide: agradecimento e contatos |
 
 Se o conteúdo não couber em nenhum layout, componha o slide sobre o layout `SHE_CONTENT` (`d.pres.addSlide({ masterName: "SHE_CONTENT" })`, título via `placeholder: "title"`) mantendo as cores do tema (`d.C.accent1` etc.) e os cartões brancos com sombra suave.
@@ -63,7 +65,9 @@ Se o conteúdo não couber em nenhum layout, componha o slide sobre o layout `SH
 ## Regras de conteúdo (didática de curso rápido)
 
 - **Uma ideia por slide**, 3 a 5 bullets de até ~10 palavras. Quem apresenta fala o resto (use `notes`).
-- Cerca de **70% prática**: alterne explicação curta e `exercise`. Um slide de `exercise` a cada 2 ou 3 slides de teoria.
+- Em **minicurso e oficina**, cerca de **70% prática**: um `exercise` a cada 2 ou 3 slides de teoria. Em **palestra ou abertura de evento**, no máximo 1 ou 2 dinâmicas curtas.
+- Evite mais de 2 slides `content` seguidos; alterne com `steps`, `highlight` ou `exercise`.
+- No `closing`, não repita `@she.devs` em `contacts` (já está no rodapé); use para e-mail, site ou outros perfis.
 - Prefira **prints reais da ferramenta** (`image`) a texto descrevendo a interface.
 - Títulos curtos, sem ponto final; português do Brasil; tom acolhedor e direto, no feminino quando se dirigir ao grupo ("bem-vindas", "obrigada").
 - Estrutura sugerida: capa → o que vamos fazer hoje → blocos (`section` + conteúdo + `steps`/`shortcuts` + `exercise`) → resumo → `closing`.
@@ -79,9 +83,11 @@ Se o conteúdo não couber em nenhum layout, componha o slide sobre o layout `SH
 
 ## QA obrigatório
 
-1. `python /mnt/skills/public/pptx/scripts/office/validate.py deck.pptx`
+Os caminhos abaixo são da skill pptx (`/mnt/skills/public/pptx` ou a pasta em `PPTX_SKILL_DIR`).
+
+1. `python <skill pptx>/scripts/office/validate.py deck.pptx`
 2. Renderize (`soffice.py ... --convert-to pdf`, `pdftoppm -jpeg -r 110`) e olhe **todos** os slides: texto cortado, palavra quebrada no meio, cartões vazios demais, contraste.
-3. `python /mnt/skills/public/pptx/scripts/slide_text.py deck.pptx` para conferir erros de digitação.
+3. `python <skill pptx>/scripts/slide_text.py deck.pptx` para conferir erros de digitação.
 
 ## Avisos para a usuária
 

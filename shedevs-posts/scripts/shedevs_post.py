@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Autoria: Jhennifer — projeto SheDev/s (IFPB)
+# Autoria: Jhennifer Kelly Nicolau da Cunha — projeto SheDev/s (IFPB)
 """SheDev/s Posts — gera posts estáticos do Instagram (imagem única ou carrossel) e a legenda.
 
 Uso:
@@ -103,6 +103,14 @@ def render(spec, out_dir):
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     n = len(slides)
+    for i in range(1, n):
+        a, b = slides[i - 1].get("type"), slides[i].get("type")
+        if a == b and a in ("text", "bullets", "steps", "compare"):
+            print(f"aviso: slides {i} e {i + 1} usam o mesmo layout ({a}); alterne para o carrossel não cansar",
+                  file=sys.stderr)
+    last = slides[-1]
+    if last.get("type") == "closing" and M.BRAND["handle"] in last.get("contacts", []):
+        print("aviso: @she.devs já aparece no rodapé do closing; não repita em contacts", file=sys.stderr)
     files, ims = [], []
     for i, s in enumerate(slides):
         fn = SLIDES.get(s.get("type"))

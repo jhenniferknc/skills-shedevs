@@ -19,7 +19,9 @@
 const path = require("path");
 const fs = require("fs");
 const pptxgen = require("pptxgenjs");
-const { applyTheme } = require("/mnt/skills/public/pptx/scripts/apply_theme.js");
+// apply_theme.js vem da skill pptx; o caminho muda conforme o ambiente
+const PPTX_SKILL = process.env.PPTX_SKILL_DIR || "/mnt/skills/public/pptx";
+const { applyTheme } = require(path.join(PPTX_SKILL, "scripts", "apply_theme.js"));
 
 const ASSETS = path.join(__dirname, "..", "assets");
 const BG = (n) => path.join(ASSETS, "backgrounds", n);
@@ -103,13 +105,13 @@ function createDeck({ title = "SheDev/s", author = "SheDev/s", subject = "" } = 
     objects: [
       {
         placeholder: {
-          options: { name: "title", type: "title", x: M, y: 2.9, w: 11.9, h: 1.8, fontSize: 54, bold: true, color: C.background1, align: "left", valign: "top", margin: 0 },
+          options: { name: "title", type: "title", x: M, y: 2.7, w: 11.9, h: 1.9, fontSize: 54, bold: true, color: C.background1, align: "left", valign: "bottom", margin: 0 },
           text: "",
         },
       },
       {
         placeholder: {
-          options: { name: "body", type: "body", x: M, y: 4.8, w: 11.0, h: 0.9, fontSize: 20, color: C.background1, align: "left", valign: "top", margin: 0 },
+          options: { name: "body", type: "body", x: M, y: 4.75, w: 11.0, h: 0.9, fontSize: 20, color: C.background1, align: "left", valign: "top", margin: 0 },
           text: "",
         },
       },
@@ -127,10 +129,10 @@ function createDeck({ title = "SheDev/s", author = "SheDev/s", subject = "" } = 
           text: "",
         },
       },
-      { text: { text: BRAND.handle, options: { x: M, y: 6.95, w: 3, h: 0.3, fontSize: 11, color: C.text2, margin: 0, isTextBox: true } } },
+      { text: { text: BRAND.handle, options: { x: M, y: 6.95, w: 3, h: 0.3, fontSize: 12, color: C.text1, transparency: 35, margin: 0, isTextBox: true } } },
       { image: { path: LOGO("logo_color.png"), x: W - M - 1.9, y: 6.93, w: 1.9, h: 1.9 / LOGO_RATIO } },
     ],
-    slideNumber: { x: W - M - 3.4, y: 6.95, w: 0.8, h: 0.3, fontSize: 11, color: BRAND.gray, align: "right" },
+    slideNumber: { x: W - M - 3.4, y: 6.95, w: 0.8, h: 0.3, fontSize: 12, color: BRAND.text, align: "right" },
   });
 
   // ---------- helpers de composição ----------
@@ -205,7 +207,7 @@ function createDeck({ title = "SheDev/s", author = "SheDev/s", subject = "" } = 
       const gap = 0.35;
       const cw = (W - 2 * M - gap * (count - 1)) / count;
       const top = 1.95;
-      const ch = 4.4;
+      const ch = count >= 4 ? 4.4 : 3.8;
       steps.slice(0, count).forEach((st, i) => {
         const x = M + i * (cw + gap);
         card(s, x, top, cw, ch, `Cartão passo ${i + 1}`);
@@ -222,7 +224,7 @@ function createDeck({ title = "SheDev/s", author = "SheDev/s", subject = "" } = 
           color: C.accent1, valign: "top", margin: 0, isTextBox: true, objectName: `Título passo ${i + 1}`,
         });
         s.addText(st.text || "", {
-          x: x + 0.3, y: top + 2.35, w: cw - 0.6, h: ch - 2.7, fontSize: count >= 4 ? 16 : 18, color: C.text1,
+          x: x + 0.3, y: top + 2.35, w: cw - 0.6, h: ch - 2.7, fontSize: 18, color: C.text1,
           valign: "top", margin: 0, isTextBox: true, objectName: `Texto passo ${i + 1}`,
         });
       });
@@ -267,7 +269,7 @@ function createDeck({ title = "SheDev/s", author = "SheDev/s", subject = "" } = 
       const s = pres.addSlide({ masterName: "SHE_CONTENT" });
       s.addText(title, { placeholder: "title" });
       const top = 1.9;
-      const ch = 4.7;
+      const ch = Math.min(4.7, 1.6 + checklist.length * 0.62 + 0.35);
       card(s, M, top, W - 2 * M, ch, "Cartão da atividade");
       if (minutes) {
         s.addShape(pres.ShapeType.roundRect, {
@@ -292,6 +294,23 @@ function createDeck({ title = "SheDev/s", author = "SheDev/s", subject = "" } = 
           valign: "top", margin: 0, isTextBox: true, objectName: "Checklist",
         });
       }
+      notes(s, n);
+      return s;
+    },
+
+    /** número ou frase de impacto: value grande em rosa + label abaixo. Ex.: { value: "1843", label: "..." } */
+    highlight({ title, value, label = "", notes: n } = {}) {
+      const s = pres.addSlide({ masterName: "SHE_CONTENT" });
+      s.addText(title, { placeholder: "title" });
+      card(s, M, 1.9, W - 2 * M, 4.4, "Cartão de destaque");
+      s.addText(value, {
+        x: M + 0.6, y: 2.3, w: W - 2 * M - 1.2, h: 2.0, fontFace: HEAD, fontSize: 96, bold: true,
+        color: C.accent1, valign: "bottom", margin: 0, isTextBox: true, objectName: "Destaque",
+      });
+      if (label) s.addText(label, {
+        x: M + 0.6, y: 4.5, w: W - 2 * M - 1.2, h: 1.4, fontSize: 24, color: C.text1,
+        valign: "top", margin: 0, isTextBox: true, objectName: "Legenda do destaque",
+      });
       notes(s, n);
       return s;
     },

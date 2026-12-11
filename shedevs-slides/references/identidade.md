@@ -33,3 +33,12 @@ Levantada a partir de prints de posts e da foto de perfil do Instagram (@she.dev
 - Títulos grandes em caixa baixa, com a palavra de impacto quebrada em linhas.
 - Ilustrações 3D coloridas aparecem em datas comemorativas.
 
+
+## Em movimento (vídeos)
+
+- Entradas curtas e suaves: textos sobem ~50 px com fade (0,6 s, ease-out), em cascata de 0,1–0,15 s por linha.
+- Cartões entram um de cada vez, da esquerda; pílulas e o ícone `</>` entram com "pop".
+- Assinatura de abertura/encerramento: o wordmark se monta (SheDev sobe, a barra "/" gira, o "s" desliza).
+- Transição entre cenas: cortina com o degradê da capa varrendo da esquerda para a direita.
+- A grade de caderno deriva devagar (~10 px/s) o tempo todo, para o fundo nunca ficar parado.
+- Nada pisca, treme ou gira sem parar; nenhuma animação passa de ~0,7 s.
