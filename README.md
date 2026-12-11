@@ -1,6 +1,6 @@
 # SheDev/s Skills
 
-Bem-vindo(a)! Este repositório contém três skills para o Claude que geram materiais com a identidade visual do **SheDev/s**, projeto de extensão do IFPB.
+Bem-vindo(a)! Este repositório contém três skills para o Claude que geram materiais com a identidade visual do **SheDev/s**, projeto de extensão do IFPB Campus Esperança.
 
 | Skill | O que faz | Exemplo de pedido |
 |---|---|---|
