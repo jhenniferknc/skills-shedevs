@@ -11,7 +11,7 @@ Cada pasta traz um `SKILL.md` com as instruções, scripts e exemplos prontos em
 
 ## Autoria
 
-Criadas por **Jhennifer Kelly Nicolau da Cunha** para o projeto SheDev/s (IFPB).
+Criadas por **Jhennifer Kelly Nicolau da Cunha** para o projeto SheDev/s do IFPB Campus Esperança.
 
 ## Como usar
 
