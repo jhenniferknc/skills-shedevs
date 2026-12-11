@@ -1,6 +1,6 @@
 ---
 name: shedevs-motion
-description: Cria vídeos curtos animados (MP4) com a identidade visual do projeto de extensão SheDev/s (IFPB) — degradê vermelho/rosa→laranja, grade de caderno, wordmark "SheDev/s", fontes Outfit e Montserrat. Use SEMPRE que a usuária pedir vídeo, motion, animação, reels, story animado, vinheta, abertura/encerramento animado, divulgação de evento ou post animado do SheDev/s (hackathon, minicurso, oficina, palestra, datas comemorativas), mesmo sem citar "identidade visual". Para slides .pptx, use a skill shedevs-slides.
+description: Cria vídeos curtos animados (MP4) com a identidade visual do projeto de extensão SheDev/s (IFPB) — degradê vermelho/rosa→laranja, grade de caderno, wordmark "SheDev/s", fontes Outfit e Montserrat. Use SEMPRE que a usuária pedir vídeo, motion, animação, reels, story animado, vinheta, abertura/encerramento animado, divulgação de evento ou post animado do SheDev/s (hackathon, minicurso, oficina, palestra, datas comemorativas), mesmo sem citar "identidade visual". Para slides .pptx, use a skill shedevs-slides; para post estático ou carrossel do feed, shedevs-posts.
 metadata:
   author: Jhennifer Kelly Nicolau da Cunha
   project: SheDev/s (IFPB) - 2026
@@ -9,6 +9,17 @@ metadata:
 # Motion SheDev/s
 
 Gera `.mp4` animados com a identidade do SheDev/s. Todo o visual e as animações já estão resolvidos em `scripts/shedevs_motion.py`; seu trabalho é escrever o **roteiro** (um JSON com as cenas) e conferir o resultado.
+
+## Fluxo de trabalho (siga nesta ordem)
+
+1. **Perguntas de alinhamento, antes de criar.** Use a ferramenta de perguntas de múltipla escolha se existir (`AskUserQuestion` ou similar); se não, pergunte numa única mensagem curta. Não pergunte o que o pedido já respondeu; no máximo 4 perguntas de uma vez:
+   - **Assunto e objetivo**: sobre o que é o vídeo e o que a pessoa deve fazer depois (se inscrever, salvar, seguir, aprender um passo).
+   - **Destino e duração**: Reels/Story (9:16), feed (4:5), quadrado ou telão/YouTube (16:9); vídeo curto de divulgação (10 a 20 s) ou tutorial/resumo (até ~45 s).
+   - **Informações obrigatórias**: data, horário, local, link, nomes. Nunca invente; se faltar, pergunte ou use um marcador visível como `[DATA]`.
+   - **Mídia**: fotos, gravações de tela (para `clip`) ou trilha/narração que ela queira usar.
+   Se a usuária disser "decide você", siga com o mais razoável e diga em uma linha o que assumiu.
+2. **Prévia antes do vídeo.** Escreva o roteiro, rode com `--stills`, faça o QA e mostre a `folha_de_contato.jpg` com a lista de cenas (texto de cada uma). Pergunte se quer mudar algo antes de renderizar o MP4: texto de uma cena, ordem, incluir/remover cena, duração, formato, ou "pode gerar o vídeo".
+3. **Renderize, entregue e pergunte de novo.** Depois de enviar o MP4, pergunte se quer ajustar algo (texto, tempo de alguma cena, transição, trilha). Aplique, renderize de novo e repita até a usuária aprovar. Cores, fontes, logo e o estilo das animações não mudam (são a identidade); se ela pedir, explique em uma frase e ofereça alternativa dentro da paleta.
 
 ## Antes de começar
 

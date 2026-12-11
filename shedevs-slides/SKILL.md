@@ -1,6 +1,6 @@
 ---
 name: shedevs-slides
-description: Cria apresentações PowerPoint (.pptx) com a identidade visual do projeto de extensão SheDev/s (IFPB) — degradê vermelho/rosa→laranja, grade de caderno, logo "SheDev/s", fontes Outfit e Montserrat. Use SEMPRE que a usuária pedir slides, apresentação, deck, minicurso, aula, oficina, palestra ou material de hackathon do SheDev/s, mesmo que não cite "identidade visual" ou "SheDev/s" explicitamente, e também quando pedir para padronizar, refazer ou ajustar slides já existentes nesse estilo.
+description: Cria apresentações PowerPoint (.pptx) com a identidade visual do projeto de extensão SheDev/s (IFPB) — degradê vermelho/rosa→laranja, grade de caderno, logo "SheDev/s", fontes Outfit e Montserrat. Use SEMPRE que a usuária pedir slides, apresentação, deck, minicurso, aula, oficina, palestra ou material de hackathon do SheDev/s, mesmo que não cite "identidade visual" ou "SheDev/s" explicitamente, e também quando pedir para padronizar, refazer ou ajustar slides já existentes nesse estilo. Para posts do Instagram use shedevs-posts; para vídeos, shedevs-motion.
 metadata:
   author: Jhennifer Kelly Nicolau da Cunha
   project: SheDev/s (IFPB) - 2026
@@ -9,6 +9,17 @@ metadata:
 # Slides SheDev/s
 
 Gera `.pptx` padronizados com a identidade do SheDev/s. O visual já está resolvido por um módulo pronto (`scripts/shedevs.js`); seu trabalho é organizar o **conteúdo** e escolher o layout certo para cada slide.
+
+## Fluxo de trabalho (siga nesta ordem)
+
+1. **Perguntas de alinhamento, antes de criar.** Use a ferramenta de perguntas de múltipla escolha se existir (`AskUserQuestion` ou similar); se não, pergunte numa única mensagem curta. Não pergunte o que o pedido já respondeu; no máximo 4 perguntas de uma vez:
+   - **Assunto e tipo**: tema do deck e se é minicurso, oficina, palestra, aula ou abertura de evento.
+   - **Público e nível**: iniciantes, quem já programa, professores, comunidade externa.
+   - **Duração e tamanho**: quanto tempo de apresentação (isso define o número de slides, ~1,5 a 2 min por slide de teoria) e quanto de prática/exercícios.
+   - **Material e informações**: tópicos obrigatórios, prints da ferramenta para usar, contatos e evento para capa e encerramento. Nunca invente datas, nomes ou locais; se faltar, pergunte ou use um marcador visível como `[DATA]`.
+   Se a usuária disser "decide você", siga com o mais razoável e diga em uma linha o que assumiu.
+2. **Monte o deck** (seções abaixo) e faça o QA obrigatório.
+3. **Mostre e pergunte se quer mudar algo.** Envie o `.pptx` com as imagens de prévia dos slides e pergunte, de preferência com opções: mudar texto de algum slide, incluir/remover/reordenar slides, trocar layout de um slide, ajustar a quantidade de exercícios, ou "está tudo certo". Aplique, gere de novo, mostre e pergunte outra vez até a usuária aprovar. Cores, fontes e logo não mudam (são a identidade); se ela pedir, explique em uma frase e ofereça alternativa dentro da paleta.
 
 ## Antes de começar
 
