@@ -10,6 +10,36 @@ Bem-vindo(a)! Este repositório contém três skills para o Claude que geram mat
 
 Cada pasta traz um `SKILL.md` com as instruções, scripts e exemplos prontos em `assets/exemplos/` (posts em `shedevs-posts`, roteiros de vídeo em `shedevs-motion` e um deck em `shedevs-slides`).
 
+## Exemplos
+
+Os três materiais abaixo foram gerados a partir do mesmo tema, **Mulheres na computação**, um com cada skill.
+
+### Slides (`shedevs-slides`)
+
+Palestra de 12 slides com capa, seções numeradas, conteúdo, passo a passo, dinâmica com tempo e encerramento. Na capa, a data ficou como `[DATA]` porque não foi informada: a skill não inventa datas.
+
+![Grade com os 12 slides da palestra Mulheres na computação: capa em degradê, agenda, seções 01 a 03, pioneiras da computação, mulheres no Brasil, por que a diversidade importa, desafios, dinâmica de 5 minutos, primeiros passos e slide de Obrigada!](docs/exemplos/slides-mulheres-na-computacao.jpg)
+
+### Post em carrossel (`shedevs-posts`)
+
+Carrossel de 6 slides no formato 4:5, com "arraste" na capa e chamada para comentar no final.
+
+![Carrossel de 6 slides: capa "Elas programaram o mundo", "Você sabia? O primeiro algoritmo foi escrito por uma mulher", "Outras pioneiras", "Por que isso importa", "lugar de mulher é na computação!" e "Quem te inspira?"](docs/exemplos/posts-mulheres-na-computacao.jpg)
+
+Legenda gerada junto:
+
+> Antes de ser 'coisa de menino', programar foi trabalho de mulher 💡
+> Do primeiro algoritmo, escrito por Ada Lovelace, ao software que levou a humanidade à Lua, com Margaret Hamilton, as mulheres sempre estiveram na história da computação.
+> E elas continuam fazendo falta: times diversos criam tecnologia melhor, para mais gente.
+> 👉 Qual mulher da tecnologia te inspira? Conta pra gente nos comentários e marca uma amiga!
+> #SheDevs #MulheresNaTecnologia #MulheresNaComputacao #IFPB
+
+### Vídeo (`shedevs-motion`)
+
+Reels de 30 s em 9:16: vinheta com o logo, capa, lista animada de pioneiras, motivos, mensagem de impacto e chamada final. Clique na animação para abrir o vídeo em MP4.
+
+<a href="docs/exemplos/motion-mulheres-na-computacao.mp4"><img src="docs/exemplos/motion-mulheres-na-computacao.gif" alt="Prévia animada do reels Mulheres na computação: o logo SheDev/s se monta, aparece o título Elas programaram o mundo, cartões com Ada Lovelace, Grace Hopper e Margaret Hamilton entram um a um, depois a frase lugar de mulher é na computação! e o encerramento Quem te inspira?" width="240"></a>
+
 ## Como usar
 
 ### 1. Instale a skill
