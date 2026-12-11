@@ -1,0 +1,17 @@
+{
+  "format": "feed",
+  "slides": [
+    {
+      "type": "event",
+      "kicker": "Inscrições abertas",
+      "title": "Hackathon SheDev/s 2027",
+      "date": "12 de março",
+      "time": "8h às 18h",
+      "place": "IFPB Campus Esperança",
+      "cta": "Link na bio",
+      "alt": "Arte em degradê rosa e laranja com o texto: Inscrições abertas. Hackathon SheDev/s 2027. 12 de março, das 8h às 18h, no IFPB Campus Esperança. Link na bio."
+    }
+  ],
+  "caption": "Bora criar algo incrível em um dia? 💡 As inscrições para o Hackathon SheDev/s 2027 estão abertas!\n\n📅 12 de março, das 8h às 18h\n📍 IFPB Campus Esperança\n\nNão precisa saber programar: vai ter equipe, mentoria e muita troca entre meninas e mulheres que estão começando na tecnologia.\n\n👉 Inscreva-se pelo link na bio e marque aquela amiga que vai com você!",
+  "hashtags": ["#SheDevs", "#MulheresNaTecnologia", "#Hackathon", "#IFPB"]
+}

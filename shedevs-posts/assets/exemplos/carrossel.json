@@ -1,0 +1,69 @@
+{
+  "format": "feed",
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Dicas para o seu primeiro hackathon",
+      "subtitle": "Salve para consultar no dia",
+      "alt": "Capa em degradê: Dicas para o seu primeiro hackathon. Salve para consultar no dia."
+    },
+    {
+      "type": "text",
+      "kicker": "Antes de tudo",
+      "title": "Você não precisa saber tudo",
+      "body": "Hackathon é lugar de aprender fazendo. Cada pessoa da equipe contribui com o que sabe: ideia, design, código, apresentação. Ninguém chega pronta, e tudo bem.",
+      "alt": "Você não precisa saber tudo. Hackathon é lugar de aprender fazendo; cada pessoa da equipe contribui com o que sabe."
+    },
+    {
+      "type": "steps",
+      "title": "Organize o dia",
+      "steps": [
+        {
+          "title": "Entenda o desafio",
+          "text": "Leia o tema com calma"
+        },
+        {
+          "title": "Escolha uma ideia",
+          "text": "Pequena e possível"
+        },
+        {
+          "title": "Prototipe",
+          "text": "Feito é melhor que perfeito"
+        }
+      ],
+      "alt": "Organize o dia em três passos: entenda o desafio, escolha uma ideia pequena e possível, prototipe."
+    },
+    {
+      "type": "compare",
+      "title": "Na hora do pitch",
+      "left": {
+        "title": "Faça",
+        "items": [
+          "Conte o problema primeiro",
+          "Mostre o protótipo"
+        ]
+      },
+      "right": {
+        "title": "Evite",
+        "items": [
+          "Ler os slides",
+          "Passar do tempo"
+        ]
+      },
+      "alt": "Na hora do pitch. Faça: conte o problema primeiro, mostre o protótipo. Evite: ler os slides, passar do tempo."
+    },
+    {
+      "type": "closing",
+      "title": "Bora hackear?",
+      "subtitle": "Inscrições pelo link na bio",
+      "alt": "Encerramento em degradê: Bora hackear? Inscrições pelo link na bio."
+    }
+  ],
+  "caption": "Primeiro hackathon? Salva esse post 📌\n\nJuntamos dicas para você chegar tranquila: o que esperar, como organizar o dia e como mandar bem no pitch.\n\nQual dessas você já sabia? Conta pra gente nos comentários 💬",
+  "hashtags": [
+    "#SheDevs",
+    "#MulheresNaTecnologia",
+    "#Hackathon",
+    "#IFPB"
+  ]
+}
