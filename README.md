@@ -44,10 +44,37 @@ Reels de 30 s em 9:16: vinheta com o logo, capa, lista animada de pioneiras, mot
 
 ### 1. Instale a skill
 
-- **claude.ai:** compacte a pasta da skill em `.zip` (com a pasta e o `SKILL.md` dentro, na raiz do zip) e envie em Configurações > Capabilities > Skills.
-- **Claude Code:** copie a pasta da skill para `.claude/skills/` do projeto ou para `~/.claude/skills/`.
+#### No Claude pelo navegador (claude.ai)
 
-Instale as três para o Claude escolher sozinho a certa: cada skill indica as outras quando o pedido não é com ela (por exemplo, um pedido de vídeo feito à skill de posts vai para a `shedevs-motion`).
+As skills funcionam em todos os planos, inclusive no gratuito. Cada pessoa instala na própria conta.
+
+1. **Ative a execução de código** (só na primeira vez): em **Settings > Capabilities**, ligue **Code execution and file creation** (no layout novo aparece como **Create and edit files**). Sem isso, as skills não rodam.
+2. **Gere o `.zip` de cada skill.** O zip precisa ter a pasta da skill dentro, com o `SKILL.md` nela (`shedevs-posts/SKILL.md`, e não o `SKILL.md` solto na raiz do zip).
+   - **Linux/Mac (terminal):** na pasta do repositório, rode
+     ```bash
+     zip -r shedevs-posts.zip shedevs-posts
+     zip -r shedevs-motion.zip shedevs-motion
+     zip -r shedevs-slides.zip shedevs-slides
+     ```
+   - **Windows:** clique com o botão direito na pasta da skill e escolha **Compactar para arquivo ZIP**.
+   - Não use o **Code > Download ZIP** do GitHub para enviar direto: esse zip traz o repositório inteiro e o Claude não reconhece como skill. Baixe, extraia e compacte cada pasta separadamente.
+3. **Envie para o Claude:** vá em **Customize > Skills**, clique em **+**, depois em **+ Create skill** e em **Upload a skill**, e escolha o `.zip`. Repita para as três skills.
+4. **Confira se estão ligadas:** as três aparecem na lista de **Customize > Skills**, cada uma com um botão para ligar e desligar.
+5. **Abra uma conversa nova** e faça o pedido (veja o passo 2). Não precisa chamar a skill pelo nome: o Claude escolhe sozinho pelo assunto do pedido.
+
+> **Plano gratuito:** gerar vídeo e slides consome bastante do limite de mensagens. Mande o pedido o mais completo possível (veja o passo 2) para gastar menos rodadas de perguntas e ajustes.
+
+#### No Claude Code
+
+Copie a pasta da skill para `.claude/skills/` do projeto ou para `~/.claude/skills/`.
+
+#### Atualizar uma skill
+
+Quando o repositório mudar, gere o `.zip` de novo, apague a versão antiga em **Customize > Skills** e envie a nova.
+
+#### Sem instalar (para testar)
+
+Também dá para usar sem instalar: anexe o `.zip` da skill numa conversa e peça, por exemplo, "Extraia esse zip, leia o `SKILL.md` e siga as instruções para criar…". Funciona, mas o zip precisa ser anexado em cada conversa nova e gasta mais do limite de uso. Para usar com frequência, instale a skill.
 
 ### 2. Peça o material
 
@@ -92,6 +119,8 @@ Para os slides, veja o exemplo em Node.js no `shedevs-slides/SKILL.md`.
 
 ## Requisitos
 
+Para usar pelo claude.ai não é preciso instalar nada. Os requisitos abaixo valem para rodar os scripts no seu computador ou no Claude Code:
+
 - `shedevs-posts`: Python 3 com Pillow e NumPy.
 - `shedevs-motion`: Python 3 com Pillow e NumPy, e `ffmpeg`.
 - `shedevs-slides`: Node.js com `pptxgenjs`, Python 3 com Pillow, e a skill `pptx` do Claude (o `shedevs.js` usa o caminho `/mnt/skills/public/pptx/`).
@@ -100,7 +129,12 @@ Para os slides, veja o exemplo em Node.js no `shedevs-slides/SKILL.md`.
 
 - As fontes **Outfit** e **Montserrat** estão sob a licença SIL Open Font License (arquivos `OFL-*.txt` em `assets/fonts/`).
 - O wordmark "SheDev/s" é recriado com a fonte, não é o arquivo oficial do logo.
-- A `shedevs-posts` usa uma cópia do motor visual da `shedevs-motion` (`scripts/shedevs_motion.py`). Se o motor mudar, copie a versão nova para `shedevs-posts/scripts/` para os posts continuarem iguais
+- A `shedevs-posts` usa uma cópia do motor visual da `shedevs-motion` (`scripts/shedevs_motion.py`). Se o motor mudar, copie a versão nova para `shedevs-posts/scripts/` para os posts continuarem iguais aos vídeos.
+- Instagram: no máximo 5 hashtags por post e até 20 slides por carrossel. O script da `shedevs-posts` avisa quando a legenda passa desses limites.
+
+## Autoria
+
+Criadas por **Jhennifer Kelly Nicolau da Cunha** para o projeto SheDev/s do IFPB Campus Esperança.
 
 ---
 
