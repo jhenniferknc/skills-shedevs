@@ -1,0 +1,71 @@
+{
+ "format": "story",
+ "scenes": [
+  {
+   "type": "logo",
+   "tagline": "Mulheres na tecnologia • IFPB"
+  },
+  {
+   "type": "cover",
+   "title": "Introdução à programação",
+   "subtitle": "Minicurso • SheDev/s"
+  },
+  {
+   "type": "section",
+   "number": 1,
+   "title": "Primeiros passos",
+   "subtitle": "Por onde começar"
+  },
+  {
+   "type": "headline",
+   "kicker": "15 de outubro • Dia dos professores",
+   "lead": "Queridos professores,",
+   "title": "muito\nobri\ngada!"
+  },
+  {
+   "type": "bullets",
+   "title": "O que vamos fazer hoje",
+   "items": [
+    "Conhecer a lógica de programação",
+    "Escrever o primeiro código",
+    "Resolver um desafio em dupla",
+    "Apresentar para o grupo"
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "Do zero ao primeiro programa",
+   "steps": [
+    {
+     "title": "Problema",
+     "text": "Entenda o que precisa ser resolvido"
+    },
+    {
+     "title": "Lógica",
+     "text": "Escreva os passos em português"
+    },
+    {
+     "title": "Código",
+     "text": "Traduza os passos para a linguagem"
+    }
+   ]
+  },
+  {
+   "type": "event",
+   "kicker": "Inscrições abertas",
+   "title": "Hackathon SheDev/s 2027",
+   "date": "12 de março",
+   "time": "8h às 18h",
+   "place": "IFPB Campus Esperança",
+   "cta": "Link na bio"
+  },
+  {
+   "type": "closing",
+   "title": "Obrigada!",
+   "subtitle": "Bom hackathon!",
+   "contacts": [
+    "@she.devs"
+   ]
+  }
+ ]
+}

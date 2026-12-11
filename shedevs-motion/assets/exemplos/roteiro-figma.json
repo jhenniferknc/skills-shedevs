@@ -1,0 +1,182 @@
+{
+ "format": "wide",
+ "transition": "wipe",
+ "scenes": [
+  {
+   "type": "cover",
+   "title": "Nunca abriu o Figma?",
+   "subtitle": "Vem criar sua primeira tela com a gente.",
+   "duration": 4.5
+  },
+  {
+   "type": "headline",
+   "kicker": "O que é",
+   "lead": "Figma é um",
+   "title": "papel digital\npra desenhar apps",
+   "title_size": 130,
+   "duration": 6.0
+  },
+  {
+   "type": "bullets",
+   "title": "Comece pelo problema",
+   "items": [
+    "Quem vai usar?",
+    "Qual problema resolve?",
+    "Celular ou computador?"
+   ],
+   "duration": 7.0
+  },
+  {
+   "type": "headline",
+   "lead": "Com todos os pontos definidos,",
+   "title": "podemos iniciar\no protótipo!",
+   "title_size": 130,
+   "duration": 4.2
+  },
+  {
+   "type": "demo",
+   "action": "new",
+   "kicker": "Passo 1",
+   "title": "Digite figma.new\nno navegador",
+   "title_size": 64,
+   "note": "Sem conta? Faça login primeiro.",
+   "duration": 7.0
+  },
+  {
+   "type": "demo",
+   "action": "frame",
+   "kicker": "Passo 2",
+   "title": "Crie um frame",
+   "keys": [
+    "F"
+   ],
+   "note": "Tecla de atalho. Frame = a tela",
+   "duration": 7.8
+  },
+  {
+   "type": "demo",
+   "action": "shapes",
+   "kicker": "Passo 3",
+   "title": "Botão à mão",
+   "keys": [
+    "R",
+    "T"
+   ],
+   "note": "Atalhos: R retângulo, T texto",
+   "duration": 7.5
+  },
+  {
+   "type": "demo",
+   "action": "kit",
+   "kicker": "Passo 3",
+   "title": "Ou use um kit",
+   "keys": [
+    "Ctrl+C",
+    "Ctrl+V"
+   ],
+   "note": "figma.com/community → busque “UI kit”",
+   "duration": 8.4,
+   "options": {
+    "component": "button"
+   }
+  },
+  {
+   "type": "demo",
+   "action": "prototype",
+   "kicker": "Passo 4",
+   "title": "Ligue as telas",
+   "note": "Protótipo: + em Interações, depois escolha a tela",
+   "duration": 8.2
+  },
+  {
+   "type": "demo",
+   "action": "screen",
+   "kicker": "Exemplo",
+   "title": "Uma tela pronta",
+   "note": "Frame + formas + textos + botões",
+   "duration": 6.5
+  },
+  {
+   "type": "steps",
+   "title": "O olho humano lê assim:",
+   "steps": [
+    {
+     "title": "O que é maior"
+    },
+    {
+     "title": "O que tem mais cor"
+    },
+    {
+     "title": "O que está em cima"
+    }
+   ],
+   "duration": 8.2,
+   "kicker": "Lembre-se:"
+  },
+  {
+   "type": "bullets",
+   "title": "Use isso para:",
+   "items": [
+    "Destacar botões importantes",
+    "Mostrar o que é mais importante primeiro",
+    "❌ Não coloque tudo do mesmo tamanho"
+   ],
+   "duration": 7.5
+  },
+  {
+   "type": "compare",
+   "title": "Cores (sem complicar)",
+   "left": {
+    "title": "Dicas simples",
+    "items": [
+     "Use 2 ou 3 cores principais",
+     "Fundo claro + texto escuro",
+     "Botões chamam atenção"
+    ]
+   },
+   "right": {
+    "title": "Evite",
+    "items": [
+     "Muitas cores juntas",
+     "Texto claro em fundo claro"
+    ]
+   },
+   "duration": 9.7
+  },
+  {
+   "type": "demo",
+   "action": "share",
+   "kicker": "Passo 5",
+   "title": "Chame sua equipe",
+   "note": "Compartilhar: todo mundo edita junto",
+   "duration": 6.5
+  },
+  {
+   "type": "bullets",
+   "title": "Resumo",
+   "items": [
+    "figma.new",
+    "F: frame",
+    "R e T, ou um kit: botão",
+    "Protótipo e Compartilhar"
+   ],
+   "duration": 6.4
+  },
+  {
+   "type": "bullets",
+   "title": "O que entregar?",
+   "items": [
+    "Ideia do app",
+    "Telas principais",
+    "Como a pessoa usa"
+   ],
+   "duration": 6.5
+  },
+  {
+   "type": "closing",
+   "title": "Dúvidas?\nPode nos chamar! :)",
+   "subtitle": "Bom trabalho a todas!",
+   "duration": 5.5
+  }
+ ]
+}
